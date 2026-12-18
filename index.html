@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Outpost · Connect</title>
+<style>
+  body { margin: 0; background: #F7F4EE; color: #1A1916; font-family: -apple-system, "Segoe UI", Inter, Arial, sans-serif; }
+  main { max-width: 640px; margin: 12vh auto 0; padding: 0 24px; }
+  .label { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #52299A; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.15; margin: 10px 0 14px; }
+  p { font-size: 17px; line-height: 1.5; color: #3b3942; }
+  #addr { margin-top: 18px; padding: 14px 16px; background: #EFEAE0; border-radius: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; word-break: break-all; }
+  button { margin-top: 14px; font-size: 16px; font-weight: 600; color: #F7F4EE; background: #36163A; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #EDAB12; outline-offset: 2px; }
+  #done { margin-left: 12px; font-size: 15px; color: #2D6A31; }
+  .quiet { margin-top: 28px; font-size: 14px; color: #6b6872; }
+</style>
+</head>
+<body>
+<main>
+  <div class="label">Outpost · Connect</div>
+  <h1 id="title">Nothing to see here.</h1>
+  <p id="msg">This page is only used when Outpost connects one of its own tools. If you landed here by accident, you can close it.</p>
+  <div id="box" hidden>
+    <div id="addr"></div>
+    <button id="copy" type="button">Copy this address</button><span id="done" role="status"></span>
+  </div>
+  <p class="quiet">This page stores nothing and sends nothing anywhere.</p>
+</main>
+<script>
+  // If Digitail sent us here with a one-time code, show the full address so it can be
+  // copied into GitHub. Nothing is saved or sent from this page.
+  if (location.search.indexOf("code=") !== -1) {
+    document.getElementById("title").textContent = "Connected. One more step.";
+    document.getElementById("msg").textContent = "Copy the address below and paste it into the Connect Digitail step in GitHub.";
+    document.getElementById("addr").textContent = location.href;
+    document.getElementById("box").hidden = false;
+    document.getElementById("copy").addEventListener("click", function () {
+      var done = document.getElementById("done");
+      navigator.clipboard.writeText(location.href).then(
+        function () { done.textContent = "Copied."; },
+        function () { done.textContent = "Select the address above and copy it."; }
+      );
+    });
+  }
+</script>
+</body>
+</html>
